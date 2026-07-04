@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Compra de pasaje - AeroPasajes</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="title-row">
+        <h1>&#128179; <span th:text="${operacion == 'reserva' ? 'Reservar pasaje' : 'Comprar pasaje'}">Comprar pasaje</span></h1>
+        <a class="button secondary" th:href="@{/main}">Volver a vuelos</a>
+    </div>
+
+    <p class="notice" th:if="${mensajeCompra}" th:text="${mensajeCompra}">Solicitud registrada.</p>
+    <p class="notice error" th:if="${errorCompra}" th:text="${errorCompra}">Selecciona los asientos requeridos.</p>
+
+    <section class="purchase-layout">
+        <article class="panel ticket-summary">
+            <div class="card-icon">&#9992;</div>
+            <strong th:text="${vuelo.codigo}">AVP-101</strong>
+            <h2 th:text="${vuelo.origen + ' - ' + vuelo.destino}">Lima - Cusco</h2>
+            <p>Categoria: <span th:text="${vuelo.categoria.nombre}">Economica</span></p>
+            <p>Salida: <span th:text="${vuelo.fechaSalida}">2026-05-12T08:30</span></p>
+            <p>Asientos disponibles: <span th:text="${limitePasajes}">24</span></p>
+            <p class="ticket-price">S/ <span th:text="${vuelo.precio}">189.90</span></p>
+        </article>
+
+        <form class="form panel purchase-form" th:action="@{/comprar-pasaje}" method="post">
+            <input type="hidden" name="vueloId" th:value="${vuelo.id}">
+            <input type="hidden" name="operacion" th:value="${operacion}">
+            <input type="hidden" id="asientosSeleccionados" name="asientosSeleccionados" required>
+
+            <label>Nombre completo
+                <input type="text" name="nombres" placeholder="Ej. Ana Torres" required>
+            </label>
+
+            <div class="form-row">
+                <label>Documento
+                    <input type="text" name="documento" placeholder="DNI 12345678" maxlength="8" pattern="[0-9]{8}" title="DNI debe tener 8 dígitos" required>
+                </label>
+                <label>Telefono
+                    <input type="text" name="telefono" placeholder="987654321" maxlength="9" pattern="[0-9]{9}" title="Teléfono debe tener 9 dígitos" required>
+                </label>
+            </div>
+
+            <label>Email
+                <input type="email" name="email" placeholder="cliente@email.com" required>
+            </label>
+
+            <div class="form-row">
+                <label>Cantidad de pasajes
+                    <input type="number" name="cantidadPasajes" min="1" th:max="${limitePasajes}" value="1" required
+                           th:disabled="${limitePasajes == 0}">
+                </label>
+                <label>Metodo de pago
+                    <select name="metodoPago" required>
+                        <option value="Tarjeta">Tarjeta</option>
+                        <option value="Yape/Plin">Yape/Plin</option>
+                        <option value="Efectivo">Efectivo</option>
+                    </select>
+                </label>
+            </div>
+
+            <section class="seat-picker" aria-labelledby="seat-picker-title">
+                <div class="title-row">
+                    <h2 id="seat-picker-title">Seleccion de asientos</h2>
+                    <span class="muted"><span id="seatCount">0</span> seleccionados</span>
+                </div>
+
+                <div class="seat-legend" aria-label="Leyenda de asientos">
+                    <span><i class="seat-sample available"></i> Disponible</span>
+                    <span><i class="seat-sample selected"></i> Seleccionado</span>
+                    <span><i class="seat-sample occupied"></i> Ocupado</span>
+                </div>
+
+                <div class="aircraft-map" aria-label="Mapa de asientos del avion">
+                    <div class="aircraft-nose">&#9992;</div>
+                    <div class="seat-row" th:each="fila : ${#strings.arraySplit('A,B,C,D,E,F', ',')}">
+                        <span class="row-label" th:text="${fila}">A</span>
+                        <button type="button" class="seat"
+                                th:each="numero : ${#numbers.sequence(1, 4)}"
+                                th:text="${fila + numero}"
+                                th:data-seat="${fila + numero}"
+                                th:classappend="${asientosOcupados.contains(fila + numero)} ? ' occupied'"
+                                th:disabled="${asientosOcupados.contains(fila + numero)}">A1</button>
+                    </div>
+                    <div class="aircraft-tail"></div>
+                </div>
+            </section>
+
+            <button type="submit" th:disabled="${limitePasajes == 0}"
+                    th:text="${operacion == 'reserva' ? 'Registrar reserva' : 'Registrar compra'}">Registrar compra</button>
+        </form>
+    </section>
+</main>
+<footer>AeroPasajes 2026</footer>
+<script>
+    const form = document.querySelector('.purchase-form');
+    const seats = Array.from(document.querySelectorAll('.seat:not(.occupied)'));
+    const selectedInput = document.getElementById('asientosSeleccionados');
+    const seatCount = document.getElementById('seatCount');
+    const quantityInput = document.querySelector('input[name="cantidadPasajes"]');
+    const maxQuantity = Number(quantityInput.max || 1);
+
+    function normalizeQuantity() {
+        let quantity = Number(quantityInput.value || 1);
+        quantity = Math.max(1, Math.min(maxQuantity, quantity));
+        quantityInput.value = quantity;
+        return quantity;
+    }
+
+    function selectedSeats() {
+        return seats
+            .filter(seat => seat.classList.contains('selected'))
+            .map(seat => seat.dataset.seat);
+    }
+
+    function syncSeats() {
+        const selected = selectedSeats();
+        selectedInput.value = selected.join(',');
+        seatCount.textContent = selected.length;
+    }
+
+    seats.forEach(seat => {
+        seat.addEventListener('click', () => {
+            const selected = selectedSeats();
+            const limit = normalizeQuantity();
+
+            if (!seat.classList.contains('selected') && selected.length >= limit) {
+                alert('La cantidad de asientos seleccionados debe coincidir con la cantidad de pasajes.');
+                return;
+            }
+
+            seat.classList.toggle('selected');
+            syncSeats();
+        });
+    });
+
+    quantityInput.addEventListener('change', () => {
+        const limit = normalizeQuantity();
+        selectedSeats().slice(limit).forEach(seatCode => {
+            const seat = seats.find(item => item.dataset.seat === seatCode);
+            if (seat) seat.classList.remove('selected');
+        });
+        syncSeats();
+    });
+
+    form.addEventListener('submit', event => {
+        const expected = normalizeQuantity();
+        if (selectedSeats().length !== expected) {
+            event.preventDefault();
+            alert('Selecciona exactamente ' + expected + ' asiento(s) disponible(s).');
+        }
+    });
+
+    if (maxQuantity > 0) {
+        normalizeQuantity();
+    }
+    syncSeats();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Clientes</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="title-row"><h1>Adicional 2: clientes/pasajeros</h1><a class="button" th:href="@{/gestion/clientes/nuevo}">Nuevo cliente</a></div>
+    <p>Permite registrar pasajeros frecuentes o compradores antes de asociarlos a una reserva.</p>
+    <table>
+        <thead><tr><th>Nombres</th><th>Documento</th><th>Email</th><th>Telefono</th><th>Acciones</th></tr></thead>
+        <tbody>
+        <tr th:each="cliente : ${clientes}">
+            <td th:text="${cliente.nombres}"></td><td th:text="${cliente.documento}"></td><td th:text="${cliente.email}"></td><td th:text="${cliente.telefono}"></td>
+            <td class="actions"><a class="button secondary" th:href="@{/gestion/clientes/{id}/editar(id=${cliente.id})}">Editar</a><form th:action="@{/gestion/clientes/{id}/eliminar(id=${cliente.id})}" method="post"><button class="danger" type="submit">Eliminar</button></form></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

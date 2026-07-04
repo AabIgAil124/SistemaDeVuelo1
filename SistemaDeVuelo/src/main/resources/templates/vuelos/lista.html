@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Vuelos</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="title-row"><h1>CRUD de producto/evento: vuelos</h1><a class="button" th:href="@{/gestion/vuelos/nuevo}">Nuevo vuelo</a></div>
+    <table>
+        <thead><tr><th>Codigo</th><th>Ruta</th><th>Salida</th><th>Categoria</th><th>Asientos</th><th>Precio</th><th>Acciones</th></tr></thead>
+        <tbody>
+        <tr th:each="vuelo : ${vuelos}">
+            <td th:text="${vuelo.codigo}"></td>
+            <td th:text="${vuelo.origen + ' - ' + vuelo.destino}"></td>
+            <td th:text="${vuelo.fechaSalida}"></td>
+            <td th:text="${vuelo.categoria.nombre}"></td>
+            <td th:text="${vuelo.asientosDisponibles}"></td>
+            <td>S/ <span th:text="${vuelo.precio}"></span></td>
+            <td class="actions">
+                <a class="button secondary" th:href="@{/gestion/vuelos/{id}/editar(id=${vuelo.id})}">Editar</a>
+                <form th:action="@{/gestion/vuelos/{id}/eliminar(id=${vuelo.id})}" method="post"><button class="danger" type="submit">Eliminar</button></form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

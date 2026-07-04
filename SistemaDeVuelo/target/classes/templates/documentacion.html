@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Documentacion</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <h1>Tablas de interfaces del sistema de ventas de pasajes aereos</h1>
+    <h2>Interfaces estaticas</h2>
+    <table>
+        <thead><tr><th>Pagina</th><th>Descripcion</th><th>Ruta</th></tr></thead>
+        <tbody>
+        <tr><td>Pagina Login</td><td>Ingreso de usuarios al sistema.</td><td>/login</td></tr>
+        <tr><td>Pagina Main principal</td><td>Inicio con resumen de vuelos disponibles.</td><td>/main</td></tr>
+        <tr><td>Pagina Contacto</td><td>Formulario para consultas comerciales.</td><td>/contacto</td></tr>
+        <tr><td>Pagina Gestion</td><td>Menu central de administracion.</td><td>/gestion</td></tr>
+        <tr><td>Pagina Publicidad</td><td>Muestra ofertas y promociones de vuelos.</td><td>/publicidad</td></tr>
+        </tbody>
+    </table>
+    <h2>Interfaces dinamicas</h2>
+    <table>
+        <thead><tr><th>Pagina</th><th>Descripcion</th><th>Ruta</th></tr></thead>
+        <tbody>
+        <tr><td>CRUD de creacion de producto/evento</td><td>Gestion de vuelos vendidos como pasajes aereos.</td><td>/gestion/vuelos</td></tr>
+        <tr><td>CRUD de categoria de producto/evento</td><td>Gestion de categorias de tarifa o cabina.</td><td>/gestion/categorias</td></tr>
+        <tr><td>CRUD de usuarios</td><td>Administracion de operadores del sistema.</td><td>/gestion/usuarios</td></tr>
+        <tr><td>Metricas</td><td>Interfaz reservada; sin implementacion funcional en esta entrega.</td><td>/gestion/metricas</td></tr>
+        <tr><td>Adicional 1</td><td>Reservas de pasajes: registra ventas o separaciones por cliente y vuelo.</td><td>/gestion/reservas</td></tr>
+        <tr><td>Adicional 2</td><td>Clientes/pasajeros: mantiene los datos de compradores y viajeros.</td><td>/gestion/clientes</td></tr>
+        <tr><td>Adicional 3</td><td>Promociones: administra ofertas publicitarias visibles al publico.</td><td>/gestion/promociones</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

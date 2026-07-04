@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Principal - AeroPasajes</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<header class="hero">
+    <div>
+        <p>Bienvenido, <span th:text="${usuario}">usuario</span></p>
+        <h1><span>&#9992;</span> Ventas de pasajes aereos</h1>
+        <p th:if="${session.rol == 'CLIENTE'}">Consulta destinos, revisa ofertas y contacta con ventas.</p>
+        <p th:if="${session.rol == 'ADMIN'}">Administra vuelos, usuarios, reservas, clientes y promociones.</p>
+    </div>
+</header>
+<main class="container">
+    <section>
+        <h2>&#127915; Vuelos destacados</h2>
+        <div class="grid">
+            <article class="card" th:each="vuelo : ${vuelos}">
+                <div class="card-icon">&#9992;</div>
+                <strong th:text="${vuelo.codigo}">AVP-101</strong>
+                <h3 th:text="${vuelo.origen + ' - ' + vuelo.destino}">Lima - Cusco</h3>
+                <p th:text="${vuelo.categoria.nombre}">Economica</p>
+                <p>S/ <span th:text="${vuelo.precio}">189.90</span></p>
+                <div class="actions">
+                    <a class="button" th:href="@{/comprar-pasaje(vueloId=${vuelo.id},operacion='compra')}">Comprar</a>
+                    <a class="button secondary" th:href="@{/comprar-pasaje(vueloId=${vuelo.id},operacion='reserva')}">Reservar</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section th:if="${session.rol == 'CLIENTE'}" class="reservations-section">
+        <div class="title-row">
+            <h2>Mis Movimientos</h2>
+            <form id="historyForm" th:if="${!#lists.isEmpty(misReservas)}"
+                  th:action="@{/mis-reservas/vaciar}" method="post"
+                  onsubmit="return confirm('Deseas vaciar los movimientos seleccionados?');">
+                <button class="danger" id="clearHistoryButton" type="submit" disabled>Vaciar historial</button>
+            </form>
+        </div>
+        <p class="muted" th:if="${#lists.isEmpty(misReservas)}">Aun no tienes compras o reservas registradas.</p>
+        <table th:if="${!#lists.isEmpty(misReservas)}">
+            <thead>
+            <tr>
+                <th>Seleccionar</th>
+                <th>Vuelo</th>
+                <th>Fecha</th>
+                <th>Asiento</th>
+                <th>Estado</th>
+                <th>Precio</th>
+                <th>Metodo de pago</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <th:block th:each="reserva : ${misReservas}">
+            <tr>
+                <td>
+                    <input class="movement-check" type="checkbox" name="movimientos"
+                           th:value="${reserva.id}" form="historyForm"
+                           th:attr="aria-label=${'Seleccionar movimiento ' + reserva.id}">
+                </td>
+                <td th:text="${reserva.vuelo.codigo + ' ' + reserva.vuelo.origen + ' - ' + reserva.vuelo.destino}">AVP-101 Lima - Cusco</td>
+                <td th:text="${reserva.vuelo.fechaSalida}">2026-05-12T08:30</td>
+                <td th:text="${reserva.asientos}">A1</td>
+                <td th:text="${reserva.estado}">Confirmada</td>
+                <td>S/ <span th:text="${reserva.total}">189.90</span></td>
+                <td th:text="${reserva.metodoPago}">Tarjeta</td>
+                <td class="actions">
+                    <button class="secondary reservation-detail-toggle" type="button"
+                            th:attr="aria-controls=${'detalle-reserva-' + reserva.id}">
+                        Ver detalles
+                    </button>
+                </td>
+            </tr>
+            <tr class="reservation-detail-row" th:id="${'detalle-reserva-' + reserva.id}" hidden>
+                <td colspan="8">
+                    <div class="reservation-detail-panel">
+                        <div class="detail-header">
+                            <span class="status-pill" th:text="${reserva.tipoOperacion}">Compra</span>
+                            <strong th:text="${reserva.vuelo.codigo + ' ' + reserva.vuelo.origen + ' - ' + reserva.vuelo.destino}">
+                                AVP-101 Lima - Cusco
+                            </strong>
+                        </div>
+                        <dl class="reservation-detail-grid">
+                            <div>
+                                <dt>Estado</dt>
+                                <dd th:text="${reserva.estado}">Confirmada</dd>
+                            </div>
+                            <div>
+                                <dt>Codigo</dt>
+                                <dd th:text="${reserva.vuelo.codigo}">AVP-101</dd>
+                            </div>
+                            <div>
+                                <dt>Vuelo</dt>
+                                <dd th:text="${reserva.vuelo.origen + ' - ' + reserva.vuelo.destino}">Lima - Cusco</dd>
+                            </div>
+                            <div>
+                                <dt>Fecha y hora de vuelo</dt>
+                                <dd th:text="${reserva.vuelo.fechaSalida}">2026-05-12T08:30</dd>
+                            </div>
+                            <div>
+                                <dt>Asiento(s)</dt>
+                                <dd th:text="${reserva.asientos}">A1</dd>
+                            </div>
+                            <div>
+                                <dt>Nombre del pasajero</dt>
+                                <dd th:text="${reserva.cliente.nombres}">Juan Perez</dd>
+                            </div>
+                            <div>
+                                <dt>Documento</dt>
+                                <dd th:text="${reserva.cliente.documento}">DNI 45678912</dd>
+                            </div>
+                            <div>
+                                <dt>Cantidad de pasajes</dt>
+                                <dd th:text="${reserva.cantidadPasajes}">1</dd>
+                            </div>
+                            <div th:if="${reserva.compra}">
+                                <dt>Precio total</dt>
+                                <dd>S/ <span th:text="${reserva.total}">189.90</span></dd>
+                            </div>
+                            <div th:if="${!reserva.compra}">
+                                <dt>Precio a pagar</dt>
+                                <dd>S/ <span th:text="${reserva.total}">189.90</span></dd>
+                            </div>
+                            <div th:if="${reserva.compra}">
+                                <dt>Metodo de pago</dt>
+                                <dd th:text="${reserva.metodoPago}">Tarjeta</dd>
+                            </div>
+                            <div th:if="${!reserva.compra}">
+                                <dt>Fecha limite de pago</dt>
+                                <dd th:text="${reserva.fechaLimitePago}">2026-05-11T08:30</dd>
+                            </div>
+                        </dl>
+                        <div class="actions reservation-detail-actions">
+                            <a class="button" th:if="${reserva.compra}"
+                               th:href="@{/mis-reservas/{id}/ticket(id=${reserva.id})}">Descargar ticket</a>
+                            <form th:if="${reserva.reservaPendiente}" th:action="@{/mis-reservas/{id}/pagar(id=${reserva.id})}" method="post">
+                                <button type="submit">Pagar reserva</button>
+                            </form>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            </th:block>
+            </tbody>
+        </table>
+    </section>
+</main>
+<footer>AeroPasajes 2026</footer>
+<script>
+    const clearHistoryButton = document.getElementById('clearHistoryButton');
+    const movementChecks = Array.from(document.querySelectorAll('.movement-check'));
+
+    function syncClearHistoryButton() {
+        if (!clearHistoryButton) {
+            return;
+        }
+        clearHistoryButton.disabled = !movementChecks.some((check) => check.checked);
+    }
+
+    movementChecks.forEach((check) => {
+        check.addEventListener('change', syncClearHistoryButton);
+    });
+
+    document.querySelectorAll('.reservation-detail-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+            const target = document.getElementById(button.getAttribute('aria-controls'));
+            if (!target) {
+                return;
+            }
+            target.hidden = !target.hidden;
+            button.textContent = target.hidden ? 'Ver detalles' : 'Ocultar detalles';
+        });
+    });
+
+    syncClearHistoryButton();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Categorias</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="title-row"><h1>CRUD de categoria de producto/evento</h1><a class="button" th:href="@{/gestion/categorias/nuevo}">Nueva categoria</a></div>
+    <table>
+        <thead><tr><th>Nombre</th><th>Descripcion</th><th>Beneficio</th><th>Acciones</th></tr></thead>
+        <tbody>
+        <tr th:each="categoria : ${categorias}">
+            <td th:text="${categoria.nombre}"></td><td th:text="${categoria.descripcion}"></td><td th:text="${categoria.beneficio}"></td>
+            <td class="actions"><a class="button secondary" th:href="@{/gestion/categorias/{id}/editar(id=${categoria.id})}">Editar</a><form th:action="@{/gestion/categorias/{id}/eliminar(id=${categoria.id})}" method="post"><button class="danger" type="submit">Eliminar</button></form></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

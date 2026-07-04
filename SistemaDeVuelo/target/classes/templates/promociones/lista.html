@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Promociones</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="title-row"><h1>Adicional 3: promociones</h1><a class="button" th:href="@{/gestion/promociones/nuevo}">Nueva promocion</a></div>
+    <p>Administra ofertas publicitarias visibles en la pagina Publicidad.</p>
+    <table>
+        <thead><tr><th>Titulo</th><th>Ruta</th><th>Precio oferta</th><th>Vigente hasta</th><th>Acciones</th></tr></thead>
+        <tbody>
+        <tr th:each="promocion : ${promociones}">
+            <td th:text="${promocion.titulo}"></td><td th:text="${promocion.ruta}"></td><td>S/ <span th:text="${promocion.precioOferta}"></span></td><td th:text="${promocion.vigenteHasta}"></td>
+            <td class="actions"><a class="button secondary" th:href="@{/gestion/promociones/{id}/editar(id=${promocion.id})}">Editar</a><form th:action="@{/gestion/promociones/{id}/eliminar(id=${promocion.id})}" method="post"><button class="danger" type="submit">Eliminar</button></form></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

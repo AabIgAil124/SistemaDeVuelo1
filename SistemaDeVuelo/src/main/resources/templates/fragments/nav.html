@@ -1,0 +1,61 @@
+<nav th:fragment="nav">
+    <div style="display: flex; gap: 10px;">
+        <a th:href="@{/main}"><span>&#9992;</span> Inicio</a>
+        <a th:if="${session.rol == 'ADMIN'}" th:href="@{/gestion}"><span>&#127915;</span> Gestion</a>
+        <a th:href="@{/publicidad}"><span>&#9733;</span> Publicidad</a>
+        <a th:href="@{/contacto}"><span>&#9742;</span> Contacto</a>
+        <a th:if="${session.rol == 'ADMIN'}" th:href="@{/documentacion}"><span>&#128196;</span> Documentacion</a>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <span th:if="${session.usuario != null}" style="color: white; font-weight: 600;">
+            <span th:text="${session.usuario}"></span>
+        </span>
+        <a th:if="${session.usuario != null}" th:href="@{/salir}" class="nav-logout">Salir</a>
+        <button th:if="${session.usuario == null}" id="loginBtnNav" class="nav-login-btn">Iniciar sesión</button>
+    </div>
+</nav>
+
+<div id="loginModal" class="login-modal" th:if="${session.usuario == null}">
+    <div class="login-modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Iniciar Sesión</h2>
+        <form th:action="@{/login}" method="post" class="modal-form">
+            <label>
+                Usuario
+                <input type="text" name="usuario" placeholder="Cliente o UsuarioAdmin" required>
+            </label>
+            <label>
+                Contraseña
+                <input type="password" name="password" placeholder="Ingrese contraseña" required>
+            </label>
+            <button type="submit" class="modal-submit">Ingresar</button>
+        </form>
+        <div class="demo-credentials">
+            <p style="color: #666; font-size: 12px; margin-top: 15px;">Credenciales demo:</p>
+            <small><strong>Cliente:</strong> Cliente / cliente123</small><br>
+            <small><strong>Admin:</strong> UsuarioAdmin / admin123</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    const loginBtn = document.getElementById('loginBtnNav');
+    const loginModal = document.getElementById('loginModal');
+    const modalClose = document.querySelector('.modal-close');
+    
+    if (loginBtn && loginModal) {
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        modalClose.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+        
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+        });
+    }
+</script>

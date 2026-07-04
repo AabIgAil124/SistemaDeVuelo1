@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Usuario</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container narrow">
+    <h1 th:text="${usuario.id == null ? 'Nuevo usuario' : 'Editar usuario'}">Usuario</h1>
+    <form th:action="@{/gestion/usuarios}" th:object="${usuario}" method="post" class="form panel">
+        <input type="hidden" th:field="*{id}">
+        <label>Usuario<input th:field="*{usuario}" required></label>
+        <label>Nombre completo<input th:field="*{nombreCompleto}" required></label>
+        <label>Email<input type="email" th:field="*{email}" required></label>
+        <label>Rol<input th:field="*{rol}" required></label>
+        <label class="check"><input type="checkbox" th:field="*{activo}"> Activo</label>
+        <button type="submit">Guardar</button>
+    </form>
+</main>
+</body>
+</html>

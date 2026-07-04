@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion - AeroPasajes</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <h1>&#127915; Panel de gestion</h1>
+    <div class="menu-grid">
+        <a th:href="@{/gestion/vuelos}"><span>&#9992;</span> Vuelos</a>
+        <a th:href="@{/gestion/categorias}"><span>&#127991;</span> Categorias</a>
+        <a th:href="@{/gestion/usuarios}"><span>&#128100;</span> Usuarios</a>
+        <a th:href="@{/gestion/metricas}"><span>&#128202;</span> Metricas</a>
+        <a th:href="@{/gestion/reservas}"><span>&#127915;</span> Reservas</a>
+        <a th:href="@{/gestion/clientes}"><span>&#128101;</span> Clientes</a>
+        <a th:href="@{/gestion/promociones}"><span>&#9733;</span> Promociones</a>
+    </div>
+</main>
+<footer>AeroPasajes 2026</footer>
+</body>
+</html>

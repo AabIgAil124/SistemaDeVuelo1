@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Vuelo</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container narrow">
+    <h1 th:text="${vuelo.id == null ? 'Nuevo vuelo' : 'Editar vuelo'}">Vuelo</h1>
+    <p class="notice error" th:if="${errorVuelo}" th:text="${errorVuelo}">Revisa los datos del vuelo.</p>
+    <form th:action="@{/gestion/vuelos}" th:object="${vuelo}" method="post" class="form panel">
+        <input type="hidden" th:field="*{id}">
+        <label>Codigo<input th:field="*{codigo}" required></label>
+        <label>Origen
+            <select th:field="*{origen}" required>
+                <option value="" disabled th:selected="${vuelo.origen == null}">Selecciona origen</option>
+                <option th:each="lugar : ${lugaresPeru}" th:value="${lugar}" th:text="${lugar}"></option>
+            </select>
+        </label>
+        <label>Destino
+            <select th:field="*{destino}" required>
+                <option value="" disabled th:selected="${vuelo.destino == null}">Selecciona destino</option>
+                <option th:each="lugar : ${lugaresPeru}" th:value="${lugar}" th:text="${lugar}"></option>
+            </select>
+        </label>
+        <label>Fecha y hora de salida<input type="datetime-local" th:field="*{fechaSalida}" required></label>
+        <label>Asientos disponibles<input type="number" th:field="*{asientosDisponibles}" min="15" max="24" required></label>
+        <label>Precio<input type="number" step="0.01" th:field="*{precio}" min="0" inputmode="decimal" required></label>
+        <label>Categoria
+            <select name="categoriaId" required>
+                <option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.nombre}" th:selected="${vuelo.categoria != null and vuelo.categoria.id == categoria.id}"></option>
+            </select>
+        </label>
+        <button type="submit">Guardar</button>
+    </form>
+</main>
+</body>
+</html>

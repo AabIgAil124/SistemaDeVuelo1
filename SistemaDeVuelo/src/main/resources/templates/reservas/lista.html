@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Reservas</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="title-row"><h1>Adicional 1: reservas de pasajes</h1><a class="button" th:href="@{/gestion/reservas/nuevo}">Nueva reserva</a></div>
+    <p>Gestiona la venta o separacion de pasajes asociando cliente, vuelo, cantidad y estado de pago.</p>
+    <table>
+        <thead><tr><th>Cliente</th><th>Documento</th><th>Email</th><th>Telefono</th><th>Vuelo</th><th>Asiento(s)</th><th>Cantidad</th><th>Total</th><th>Estado</th><th>Metodo de pago</th><th>Acciones</th></tr></thead>
+        <tbody>
+        <tr th:each="reserva : ${reservas}">
+            <td th:text="${reserva.cliente.nombres}"></td><td th:text="${reserva.cliente.documento}"></td><td th:text="${reserva.cliente.email}"></td><td th:text="${reserva.cliente.telefono}"></td><td th:text="${reserva.vuelo.codigo + ' ' + reserva.vuelo.destino}"></td><td th:text="${reserva.asientos}"></td><td th:text="${reserva.cantidadPasajes}"></td><td>S/ <span th:text="${reserva.total}"></span></td><td th:text="${reserva.estado}"></td><td th:text="${reserva.metodoPago}"></td>
+            <td class="actions"><a class="button secondary" th:href="@{/gestion/reservas/{id}/editar(id=${reserva.id})}">Editar</a><form th:action="@{/gestion/reservas/{id}/eliminar(id=${reserva.id})}" method="post"><button class="danger" type="submit">Eliminar</button></form></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Categoria</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container narrow">
+    <h1 th:text="${categoria.id == null ? 'Nueva categoria' : 'Editar categoria'}">Categoria</h1>
+    <form th:action="@{/gestion/categorias}" th:object="${categoria}" method="post" class="form panel">
+        <input type="hidden" th:field="*{id}">
+        <label>Nombre<input th:field="*{nombre}" required></label>
+        <label>Descripcion<textarea th:field="*{descripcion}" rows="4" required></textarea></label>
+        <label>Beneficio<input th:field="*{beneficio}" required></label>
+        <button type="submit">Guardar</button>
+    </form>
+</main>
+</body>
+</html>

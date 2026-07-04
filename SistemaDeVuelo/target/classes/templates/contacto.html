@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto - AeroPasajes</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container narrow">
+    <h1>&#9742; Contacto comercial</h1>
+    <p class="notice" th:if="${mensaje}" th:text="${mensaje}"></p>
+    <form th:action="@{/contacto}" method="post" class="form panel">
+        <label>Nombre
+            <input type="text" name="nombre" required>
+        </label>
+        <label>Correo electronico
+            <input type="email" name="email" required>
+        </label>
+        <label>Mensaje
+            <textarea name="mensaje" rows="5" required></textarea>
+        </label>
+        <button type="submit">Enviar mensaje</button>
+    </form>
+    <section class="panel">
+        <p><strong>WhatsApp:</strong> +51 987 654 321</p>
+        <p><strong>Email:</strong> ventas@aeropasajes.pe</p>
+        <p><strong>Direccion:</strong> Av. Principal 123, Lima</p>
+    </section>
+</main>
+<footer>AeroPasajes 2026</footer>
+</body>
+</html>

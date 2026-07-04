@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Usuarios</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="title-row"><h1>CRUD de usuarios</h1><a class="button" th:href="@{/gestion/usuarios/nuevo}">Nuevo usuario</a></div>
+    <table>
+        <thead><tr><th>Usuario</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th><th>Acciones</th></tr></thead>
+        <tbody>
+        <tr th:each="usuario : ${usuarios}">
+            <td th:text="${usuario.usuario}"></td><td th:text="${usuario.nombreCompleto}"></td><td th:text="${usuario.email}"></td><td th:text="${usuario.rol}"></td><td th:text="${usuario.activo ? 'Si' : 'No'}"></td>
+            <td class="actions"><a class="button secondary" th:href="@{/gestion/usuarios/{id}/editar(id=${usuario.id})}">Editar</a><form th:action="@{/gestion/usuarios/{id}/eliminar(id=${usuario.id})}" method="post"><button class="danger" type="submit">Eliminar</button></form></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

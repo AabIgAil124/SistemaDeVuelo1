@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - AeroPasajes</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="login-page">
+<main class="login-box">
+    <div class="big-icon">&#9992;</div>
+    <h1>AeroPasajes</h1>
+    <p>Sistema de ventas de pasajes aereos</p>
+    <p class="notice error" th:if="${error}" th:text="${error}"></p>
+    <form th:action="@{/login}" method="post" class="form">
+        <label>Usuario
+            <input type="text" name="usuario" placeholder="Cliente o UsuarioAdmin" required>
+        </label>
+        <label>Contrasena
+            <input type="password" name="password" placeholder="cliente123 o admin123" required>
+        </label>
+        <button type="submit">&#10148; Ingresar</button>
+    </form>
+    <div class="demo-users">
+        <small><strong>Cliente:</strong> Cliente / cliente123</small>
+        <small><strong>Administrador:</strong> UsuarioAdmin / admin123</small>
+    </div>
+</main>
+</body>
+</html>
